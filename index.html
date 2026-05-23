@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Playing Dota 2 Improves Your English</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --dota-red: #e74c3c; --dota-gold: #f1c40f; --dota-dark: #0d0d0d; --dota-gray: #1a1a2e; --dota-light: #e0e0e0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--dota-dark); color: var(--dota-light); overflow: hidden; height: 100vh; }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.12; }
+        .particle { position: absolute; width: 3px; height: 3px; background: var(--dota-gold); border-radius: 50%; animation: float 12s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+        .presentation { position: relative; width: 100%; height: 100vh; z-index: 1; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; padding: 50px 70px; flex-direction: column; justify-content: center; background: linear-gradient(135deg, var(--dota-dark) 0%, var(--dota-gray) 100%); }
+        .slide.active { display: flex; }
+        .slide-number { position: absolute; top: 25px; right: 35px; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: var(--dota-gold); opacity: 0.5; }
+        .fade-in { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in-left { animation: slideInLeft 0.4s ease; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-title { text-align: center; }
+        .slide-title .game-icon { font-size: 4.5rem; color: var(--dota-red); margin-bottom: 25px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+        .slide-title h1 { font-family: 'Rajdhani', sans-serif; font-size: 4rem; font-weight: 700; color: var(--dota-gold); text-shadow: 0 0 25px rgba(241,196,15,0.25); margin-bottom: 15px; line-height: 1.1; }
+        .slide-title .subtitle { font-size: 1.6rem; opacity: 0.85; margin-bottom: 35px; }
+        .slide-title .tagline { font-size: 1.1rem; color: var(--dota-red); font-style: italic; border-top: 2px solid var(--dota-red); border-bottom: 2px solid var(--dota-red); padding: 12px 25px; display: inline-block; }
+        .slide-content h2 { font-family: 'Rajdhani', sans-serif; font-size: 2.6rem; color: var(--dota-gold); margin-bottom: 30px; border-left: 4px solid var(--dota-red); padding-left: 20px; }
+        .slide-desc { font-size: 1.1rem; margin-bottom: 25px; opacity: 0.75; }
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        .content-box { background: rgba(26,26,46,0.75); border: 1px solid rgba(241,196,15,0.15); border-radius: 10px; padding: 25px; backdrop-filter: blur(8px); }
+        .content-box h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; color: var(--dota-red); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .content-box ul { list-style: none; }
+        .content-box ul li { padding: 6px 0; font-size: 1rem; line-height: 1.5; position: relative; padding-left: 22px; }
+        .content-box ul li::before { content: '▸'; position: absolute; left: 0; color: var(--dota-gold); }
+        .highlight-box { background: linear-gradient(135deg, rgba(231,76,60,0.12), rgba(241,196,15,0.08)); border: 2px solid var(--dota-red); border-radius: 10px; padding: 20px 30px; margin-top: 25px; text-align: center; }
+        .highlight-box p { font-size: 1.15rem; font-style: italic; color: var(--dota-gold); }
+        .code-block { background: #0a0a0a; border-left: 3px solid var(--dota-gold); padding: 18px 22px; border-radius: 0 6px 6px 0; font-family: 'Courier New', monospace; font-size: 0.95rem; color: #7ec8e3; margin: 15px 0; }
+        .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .tip-card { background: rgba(26,26,46,0.7); border: 1px solid rgba(241,196,15,0.1); border-radius: 8px; padding: 15px 18px; display: flex; align-items: flex-start; gap: 12px; transition: all 0.3s; }
+        .tip-card:hover { transform: translateX(4px); border-color: var(--dota-gold); }
+        .tip-num { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--dota-red); min-width: 32px; }
+        .tip-text { font-size: 0.95rem; line-height: 1.45; }
+        .conc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .takeaways { background: rgba(26,26,46,0.7); border-radius: 12px; padding: 28px; }
+        .takeaways h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; color: var(--dota-gold); margin-bottom: 15px; }
+        .takeaways ul li { padding: 10px 0; font-size: 1.05rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .final-quote { text-align: center; padding: 30px; }
+        .final-quote .qtext { font-family: 'Rajdhani', sans-serif; font-size: 1.9rem; font-style: italic; line-height: 1.35; margin-bottom: 15px; }
+        .final-quote .qsub { font-size: 1.15rem; color: var(--dota-red); margin-top: 15px; }
+        .nav-controls { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 100; background: rgba(13,13,13,0.92); padding: 10px 22px; border-radius: 40px; border: 1px solid rgba(241,196,15,0.15); backdrop-filter: blur(8px); }
+        .nav-btn { background: none; border: none; color: var(--dota-light); font-size: 1rem; cursor: pointer; padding: 7px 14px; border-radius: 6px; transition: all 0.3s; font-family: 'Rajdhani', sans-serif; }
+        .nav-btn:hover { background: rgba(241,196,15,0.15); color: var(--dota-gold); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .slide-counter { font-family: 'Rajdhani', sans-serif; font-size: 1rem; color: var(--dota-gold); display: flex; align-items: center; padding: 0 12px; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--dota-red), var(--dota-gold)); transition: width 0.4s ease; z-index: 100; }
+        @media (max-width: 900px) { .slide { padding: 30px; } .slide-title h1 { font-size: 2.4rem; } .slide-content h2 { font-size: 2rem; } .content-grid, .quiz-grid, .tips-grid, .conc-grid { grid-template-columns: 1fr; } }
+
+        /* QUIZ V3 - one answer per click */
+        .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .quiz-item { 
+            background: rgba(26,26,46,0.7); 
+            border: 1px solid rgba(241,196,15,0.15); 
+            border-radius: 12px; 
+            padding: 28px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: border-color 0.3s;
+        }
+        .quiz-item.answered {
+            border-color: rgba(46,204,113,0.4);
+        }
+        .quiz-q { 
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.25rem; 
+            font-weight: 600; 
+            color: var(--dota-light);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .quiz-answer {
+            padding: 14px 18px;
+            background: rgba(46,204,113,0.1);
+            border: 2px solid rgba(46,204,113,0.5);
+            border-radius: 8px;
+            color: #2ecc71;
+            font-size: 1.05rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .quiz-answer.revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        .quiz-counter {
+            text-align: center;
+            margin-top: 25px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dota-gold);
+        }
+        .quiz-hint {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: rgba(241,196,15,0.08);
+            border: 2px dashed var(--dota-gold);
+            border-radius: 10px;
+            color: var(--dota-gold);
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            animation: pulseHint 2s infinite;
+        }
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .quiz-hint.hidden { display: none; }
+        .quiz-hint.all-done {
+            border-style: solid;
+            border-color: #2ecc71;
+            color: #2ecc71;
+            background: rgba(46,204,113,0.1);
+            animation: none;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="presentation" id="presentation">
+
+        <!-- SLIDES 1-10 -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-number">1 / 12</div>
+            <div class="slide-title fade-in">
+                <div class="game-icon">🎮</div>
+                <h1>How Playing Dota 2<br>Improves Your English</h1>
+                <p class="subtitle">Dota 2 as a Language Learning Tool</p>
+                <div class="tagline">Why gamers often have better English than students who only study textbooks</div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="2">
+            <div class="slide-number">2 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Why Dota 2?</h2>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>🌍 Global Reach</h3>
+                        <ul>
+                            <li>1.3+ million concurrent players worldwide</li>
+                            <li>English is the universal language of matchmaking</li>
+                            <li>Players from 100+ countries in every game</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>💬 Real Communication</h3>
+                        <ul>
+                            <li>Real-time communication REQUIRED for victory</li>
+                            <li>Constant exposure to native speaker content</li>
+                            <li>Technical vocabulary + casual slang together</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>"You don't learn English FROM Dota — you learn it THROUGH Dota"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="3">
+            <div class="slide-number">3 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>In-Game Communication</h2>
+                <p class="slide-desc">Every match is a real English conversation!</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>📢 Callouts</h3>
+                        <ul>
+                            <li>"Missing mid!" / "Care bot lane!"</li>
+                            <li>"Smoke gank top at 10 min"</li>
+                            <li>"Rosh is up, let's contest"</li>
+                            <li>"TP ready, I can join"</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>🗣️ Team Coordination</h3>
+                        <ul>
+                            <li>"I'll initiate, you follow up"</li>
+                            <li>"Save your BKB for the teamfight"</li>
+                            <li>"We need to push before they respawn"</li>
+                            <li>"Fall back, it's not worth it"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>🎯 Result: You learn to be CLEAR and FAST</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="4">
+            <div class="slide-number">4 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Vocabulary You Actually Use</h2>
+                <p class="slide-desc">Dota teaches words you'll NEVER find in textbooks:</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>🔥 Game Terms → Real English</h3>
+                        <ul>
+                            <li><strong>gank</strong> → ambush / surprise attack</li>
+                            <li><strong>farm</strong> → gather resources efficiently</li>
+                            <li><strong>feed</strong> → repeatedly die (give advantage)</li>
+                            <li><strong>snowball</strong> → grow exponentially</li>
+                            <li><strong>bait</strong> → lure into a trap</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>📊 Technical Terms</h3>
+                        <ul>
+                            <li>cooldown, mana cost, damage output</li>
+                            <li>initiation, positioning, map control</li>
+                            <li>efficiency, optimization, scaling</li>
+                            <li>trade-off, risk/reward, tempo</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>🧠 These words appear in business, sports, and tech contexts too!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="5">
+            <div class="slide-number">5 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Listening to Native Speakers</h2>
+                <p class="slide-desc">Dota content is 90% in English:</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>🎙️ Live Commentary (Casters)</h3>
+                        <ul>
+                            <li>Fast-paced, emotional, authentic</li>
+                            <li>"OH MY GOD, WHAT A PLAY!"</li>
+                            <li>"The Black Hole catches THREE!"</li>
+                            <li>"It's a disastah!" — TobiWan</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>📺 Streamers</h3>
+                        <ul>
+                            <li><strong>Gorgc</strong> — casual conversational English</li>
+                            <li><strong>BSJ</strong> — educational, analytical</li>
+                            <li><strong>Purge</strong> — detailed explanations</li>
+                            <li>Real reactions and expressions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>🎧 Hours of natural speech = better listening comprehension</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="6">
+            <div class="slide-number">6 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Reading: Patch Notes & Guides</h2>
+                <p class="slide-desc">Valve writes complex texts that gamers actually READ:</p>
+                <div class="code-block">
+Black King Bar: Duration reduced from 10/9/8/7/6/5<br>
+to 9/8/7/6/5/4 seconds. Cooldown increased<br>
+from 90 to 95 seconds.
+                </div>
+                <div class="content-grid" style="margin-top:20px">
+                    <div class="content-box">
+                        <h3>📖 What You Learn</h3>
+                        <ul>
+                            <li>Technical writing style</li>
+                            <li>Precise numerical descriptions</li>
+                            <li>Cause-and-effect logic</li>
+                            <li>Comparative structures</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>✅ The Result</h3>
+                        <ul>
+                            <li>Gamers read more complex English than many students</li>
+                            <li>Voluntary reading = better retention</li>
+                            <li>Context makes words memorable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="7">
+            <div class="slide-number">7 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Writing: Guides & Forums</h2>
+                <p class="slide-desc">Dota community creates massive amounts of English content:</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>✍️ Player-Created Content</h3>
+                        <ul>
+                            <li>Hero guides on Steam / DotaBuff</li>
+                            <li>Reddit discussions (r/DotA2)</li>
+                            <li>Forum debates about balance</li>
+                            <li>Patch analysis articles</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>📝 What You Practice</h3>
+                        <ul>
+                            <li>Structuring arguments</li>
+                            <li>Using evidence (stats, winrates)</li>
+                            <li>Persuasive writing</li>
+                            <li>Formal vs informal register</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>💬 Even flaming teaches you expressive language!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="8">
+            <div class="slide-number">8 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Cultural Context & Memes</h2>
+                <p class="slide-desc">Dota memes = modern English culture:</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>😂 Famous Dota Memes</h3>
+                        <ul>
+                            <li>"The Play" (TI2) — "DENIED!"</li>
+                            <li>"Ceeeeeeb!" — crowd chants</li>
+                            <li>"It's a disastah!" — TobiWan</li>
+                            <li>"Patience from Zhou"</li>
+                            <li>"322" — match fixing reference</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>🌍 Why It Matters</h3>
+                        <ul>
+                            <li>Understanding references</li>
+                            <li>Shared cultural knowledge</li>
+                            <li>Internet humor and irony</li>
+                            <li>Community identity through language</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>🎯 Memes are the modern idioms!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="9">
+            <div class="slide-number">9 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Does It Actually Work?</h2>
+                <p class="slide-desc">Research supports gaming for language learning:</p>
+                <div class="content-grid">
+                    <div class="content-box">
+                        <h3>📊 Studies Show</h3>
+                        <ul>
+                            <li>Gamers acquire vocabulary <strong>30% faster</strong> in context</li>
+                            <li>Multiplayer games improve speaking confidence</li>
+                            <li>Esports viewers show better listening skills</li>
+                            <li>"Incidental learning" is highly effective</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h3>🧠 The Secret</h3>
+                        <ul>
+                            <li><strong>MOTIVATION</strong> — you WANT to understand</li>
+                            <li><strong>CONTEXT</strong> — words have MEANING</li>
+                            <li><strong>REPETITION</strong> — you see terms daily</li>
+                            <li><strong>IMMEDIACY</strong> — use it or lose (the game)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <p>🎓 It's not "wasted time" — it's immersive learning!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="10">
+            <div class="slide-number">10 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Level Up Your English: Tips</h2>
+                <p class="slide-desc">How to maximize learning while playing:</p>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-num">1</div>
+                        <div class="tip-text">Enable English voice lines and interface</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">2</div>
+                        <div class="tip-text">Watch streams WITHOUT Russian translation</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">3</div>
+                        <div class="tip-text">Read patch notes in English first</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">4</div>
+                        <div class="tip-text">Write guides — even simple ones</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">5</div>
+                        <div class="tip-text">Join English-speaking Discord servers</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">6</div>
+                        <div class="tip-text">Try voice chat in English (even with mistakes!)</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">7</div>
+                        <div class="tip-text">Follow Dota news on English websites</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-num">💡</div>
+                        <div class="tip-text" style="color:var(--dota-gold)">Remember: Every "gg wp" is a conversation!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: QUIZ V3 - one answer per space press -->
+        <div class="slide" data-slide="11" id="quizSlide">
+            <div class="slide-number">11 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>🎯 Quiz: Do You Know Dota English?</h2>
+                <p class="slide-desc">Think about each question, then press SPACE to reveal the answer!</p>
+                <div class="quiz-grid">
+                    <div class="quiz-item" id="q1">
+                        <div class="quiz-q">1. What does "bait" mean in Dota?</div>
+                        <div class="quiz-answer" data-answer>✓ Answer: Trap / Lure into a trap</div>
+                    </div>
+                    <div class="quiz-item" id="q2">
+                        <div class="quiz-q">2. Translate: "We need to high ground defend"</div>
+                        <div class="quiz-answer" data-answer>✓ Answer: Defend the base (high ground)</div>
+                    </div>
+                    <div class="quiz-item" id="q3">
+                        <div class="quiz-q">3. What is a "carry" in Dota?</div>
+                        <div class="quiz-answer" data-answer>✓ Answer: Hero who gets stronger in late game</div>
+                    </div>
+                    <div class="quiz-item" id="q4">
+                        <div class="quiz-q">4. What does "GG WP" stand for?</div>
+                        <div class="quiz-answer" data-answer>✓ Answer: Good Game, Well Played</div>
+                    </div>
+                </div>
+                <div class="quiz-counter" id="quizCounter">Revealed: 0 / 4</div>
+                <div class="quiz-hint" id="quizHint">🎮 PRESS SPACE TO REVEAL NEXT ANSWER</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide" data-slide="12">
+            <div class="slide-number">12 / 12</div>
+            <div class="slide-content slide-in-left">
+                <h2>Game On, Learn On!</h2>
+                <div class="conc-grid">
+                    <div class="takeaways">
+                        <h3>🏆 Key Takeaways</h3>
+                        <ul>
+                            <li>Dota 2 creates a natural English environment</li>
+                            <li>You practice all 4 skills: listening, speaking, reading, writing</li>
+                            <li>Gaming vocabulary IS real vocabulary</li>
+                            <li>Motivation beats textbooks every time</li>
+                            <li>Community = free language practice partners</li>
+                        </ul>
+                    </div>
+                    <div class="final-quote">
+                        <p class="qtext">"The best way to learn a language is to forget you're learning it."</p>
+                        <p style="font-size:1.2rem; margin:15px 0">Dota lets you do exactly that.</p>
+                        <div style="font-size:3rem; margin:20px 0">🎮</div>
+                        <p class="qsub">Questions? Let's discuss!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Prev</button>
+        <div class="slide-counter"><span id="curSlide">1</span> / 12</div>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let curSlide = 1;
+        const totalSlides = 12;
+        let quizRevealedCount = 0;
+        const totalQuizAnswers = 4;
+
+        function createParticles() {
+            const c = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 12 + 's';
+                p.style.animationDuration = (8 + Math.random() * 8) + 's';
+                c.appendChild(p);
+            }
+        }
+
+        function revealNextAnswer() {
+            const answers = document.querySelectorAll('[data-answer]');
+            if (quizRevealedCount < answers.length) {
+                const ans = answers[quizRevealedCount];
+                ans.classList.add('revealed');
+                ans.closest('.quiz-item').classList.add('answered');
+                quizRevealedCount++;
+
+                document.getElementById('quizCounter').textContent = 
+                    'Revealed: ' + quizRevealedCount + ' / ' + totalQuizAnswers;
+
+                if (quizRevealedCount >= totalQuizAnswers) {
+                    const hint = document.getElementById('quizHint');
+                    hint.textContent = '✅ All answers revealed! Press SPACE to continue';
+                    hint.classList.add('all-done');
+                }
+            }
+        }
+
+        function resetQuiz() {
+            const answers = document.querySelectorAll('[data-answer]');
+            answers.forEach(ans => {
+                ans.classList.remove('revealed');
+                ans.closest('.quiz-item').classList.remove('answered');
+            });
+            quizRevealedCount = 0;
+            document.getElementById('quizCounter').textContent = 'Revealed: 0 / 4';
+            const hint = document.getElementById('quizHint');
+            hint.textContent = '🎮 PRESS SPACE TO REVEAL NEXT ANSWER';
+            hint.classList.remove('all-done');
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) curSlide = 1;
+            if (n < 1) curSlide = totalSlides;
+
+            slides.forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-slide="' + curSlide + '"]').classList.add('active');
+            document.getElementById('curSlide').textContent = curSlide;
+            document.getElementById('prevBtn').disabled = curSlide === 1;
+            document.getElementById('nextBtn').disabled = curSlide === totalSlides;
+            document.getElementById('progressBar').style.width = (curSlide / totalSlides * 100) + '%';
+        }
+
+        function changeSlide(n) {
+            const oldSlide = curSlide;
+            curSlide += n;
+
+            // Reset quiz when leaving slide 11
+            if (oldSlide === 11 && curSlide !== 11) {
+                resetQuiz();
+            }
+
+            showSlide(curSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            // On quiz slide: space reveals next answer (if any left)
+            if (e.key === ' ' && curSlide === 11) {
+                e.preventDefault();
+                if (quizRevealedCount < totalQuizAnswers) {
+                    revealNextAnswer();
+                } else {
+                    // All answers revealed, go to next slide
+                    changeSlide(1);
+                }
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key === 'Home') {
+                curSlide = 1;
+                showSlide(curSlide);
+            } else if (e.key === 'End') {
+                curSlide = totalSlides;
+                showSlide(curSlide);
+            }
+        });
+
+        let tsX = 0;
+        document.addEventListener('touchstart', e => { tsX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            const diff = tsX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) { diff > 0 ? changeSlide(1) : changeSlide(-1); }
+        });
+
+        createParticles();
+        showSlide(curSlide);
+    </script>
+</body>
+</html>
